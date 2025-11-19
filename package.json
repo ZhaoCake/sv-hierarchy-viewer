@@ -1,0 +1,132 @@
+{
+  "name": "sv-hierarchy-viewer",
+  "displayName": "SV Hierarchy Viewer",
+  "description": "Hierarchical viewer for Verilog and SystemVerilog module structures",
+  "version": "0.1.0",
+  "publisher": "ZhaoCake",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onLanguage:verilog",
+    "onLanguage:systemverilog"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sv-hierarchy",
+          "title": "SV Hierarchy",
+          "icon": "resources/hierarchy-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "sv-hierarchy": [
+        {
+          "id": "svHierarchyView",
+          "name": "Module Hierarchy"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "svHierarchy.scanWorkspace",
+        "title": "SV Hierarchy: Scan Workspace"
+      },
+      {
+        "command": "svHierarchy.scanCustomPath",
+        "title": "SV Hierarchy: Scan Custom Path"
+      },
+      {
+        "command": "svHierarchy.refreshView",
+        "title": "SV Hierarchy: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "svHierarchy.goToDefinition",
+        "title": "Go to Module Definition"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "svHierarchy.refreshView",
+          "when": "view == svHierarchyView",
+          "group": "navigation"
+        },
+        {
+          "command": "svHierarchy.scanWorkspace",
+          "when": "view == svHierarchyView"
+        },
+        {
+          "command": "svHierarchy.scanCustomPath",
+          "when": "view == svHierarchyView"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "svHierarchy.goToDefinition",
+          "when": "view == svHierarchyView"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SV Hierarchy Viewer",
+      "properties": {
+        "svHierarchy.filePatterns": {
+          "type": "array",
+          "default": [
+            "**/*.v",
+            "**/*.sv",
+            "**/*.vh",
+            "**/*.svh"
+          ],
+          "description": "File patterns to search for Verilog/SystemVerilog files"
+        },
+        "svHierarchy.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/.*/**"
+          ],
+          "description": "Patterns to exclude from search"
+        },
+        "svHierarchy.maxSearchDepth": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum directory depth for recursive search"
+        },
+        "svHierarchy.autoScanOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically scan workspace on extension activation"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "@vscode/vsce": "^2.22.0",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0",
+    "@vscode/test-electron": "^2.3.0"
+  },
+  "dependencies": {}
+}

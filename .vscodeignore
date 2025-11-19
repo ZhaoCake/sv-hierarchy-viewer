@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+.eslintrc.json
+tsconfig.json
+**/*.map
+**/*.ts
+!out/**/*.js
+node_modules
+*.vsix
+flake.lock
+setup.sh
+IMPLEMENTATION.md
+GETTING_STARTED.md
+PACKAGING.md
